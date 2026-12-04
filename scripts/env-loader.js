@@ -8,17 +8,17 @@
  */
 
 window.EMAILJS_CONFIG = {
-  publicKey: (window.ENV && window.ENV.EMAILJS_PUBLIC_KEY) || 'SUA_PUBLIC_KEY_AQUI',
-  serviceId: (window.ENV && window.ENV.EMAILJS_SERVICE_ID) || 'SEU_SERVICE_ID_AQUI',
-  templateId: (window.ENV && window.ENV.EMAILJS_TEMPLATE_ID) || 'SEU_TEMPLATE_ID_AQUI'
+  publicKey: (window.ENV && window.ENV.EMAILJS_PUBLIC_KEY) || 'loVX1hdU7Vbt0ySxy',
+  serviceId: (window.ENV && window.ENV.EMAILJS_SERVICE_ID) || 'service_v48nitj',
+  templateId: (window.ENV && window.ENV.EMAILJS_TEMPLATE_ID) || 'template_5h156wi'
 };
 
 window.carregarVariaveisDeAmbiente = async function carregarVariaveisDeAmbiente() {
   const config = window.EMAILJS_CONFIG;
   const precisaCarregar =
-    config.publicKey === 'SUA_PUBLIC_KEY_AQUI' ||
-    config.serviceId === 'SEU_SERVICE_ID_AQUI' ||
-    config.templateId === 'SEU_TEMPLATE_ID_AQUI';
+    config.publicKey === 'loVX1hdU7Vbt0ySxy' ||
+    config.serviceId === 'service_v48nitj' ||
+    config.templateId === 'template_5h156wi';
 
   if (precisaCarregar) {
     try {
