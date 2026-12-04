@@ -1,7 +1,18 @@
 /**
  * scripts/contato.js
- * Gerenciamento do envio do formulário de contato via EmailJS.
+ * Gerenciamento e envio do formulário de contato via EmailJS.
  */
+
+const EMAILJS_CONFIG = {
+  publicKey: 'loVX1hdU7Vbt0ySxy',
+  serviceId: 'service_v48nitj',
+  templateId: 'template_5h156wi'
+};
+
+// Inicializa o SDK do EmailJS
+if (window.emailjs && EMAILJS_CONFIG.publicKey) {
+  emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+}
 
 function inicializarFormularioContato() {
   const contactForm = document.getElementById('contact-form');
@@ -10,29 +21,15 @@ function inicializarFormularioContato() {
 
   if (!contactForm) return;
 
-  contactForm.addEventListener('submit', async function (event) {
+  contactForm.addEventListener('submit', function (event) {
     event.preventDefault();
-
-    if (typeof window.carregarVariaveisDeAmbiente === 'function') {
-      await window.carregarVariaveisDeAmbiente();
-    }
-    const config = window.EMAILJS_CONFIG || {};
-
-    // Verificação amigável de credenciais não preenchidas
-    if (!config.publicKey || config.publicKey === 'SUA_PUBLIC_KEY_AQUI' || config.publicKey === 'sua_public_key_aqui' ||
-      !config.serviceId || config.serviceId === 'SEU_SERVICE_ID_AQUI' || config.serviceId === 'seu_service_id_aqui' ||
-      !config.templateId || config.templateId === 'SEU_TEMPLATE_ID_AQUI' || config.templateId === 'seu_template_id_aqui') {
-      contactFeedback.className = 'form-feedback warning';
-      contactFeedback.textContent = 'Atenção: Configure suas credenciais no arquivo .env ou env.js (EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID).';
-      return;
-    }
 
     contactSubmitBtn.disabled = true;
     contactSubmitBtn.classList.add('loading');
     contactFeedback.className = 'form-feedback';
     contactFeedback.textContent = '';
 
-    emailjs.sendForm(config.serviceId, config.templateId, this)
+    emailjs.sendForm(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, this)
       .then(() => {
         contactFeedback.className = 'form-feedback success';
         contactFeedback.textContent = 'Mensagem enviada com sucesso! Logo entraremos em contato.';
