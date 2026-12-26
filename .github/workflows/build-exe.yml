@@ -1,0 +1,36 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch: # Allows you to trigger this manually from GitHub
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests pyinstaller
+
+      - name: Inject Token and Build EXE
+        shell: pwsh
+        env:
+          SECRET_TOKEN: ${{ secrets.AGENDA_GITHUB_TOKEN }}
+        run: |
+          (Get-Content atualizar_agenda.py) -replace 'os\.environ\.get\("AGENDA_GITHUB_TOKEN")', "`"$env:SECRET_TOKEN`"" | Set-Content atualizar_agenda.py
+          pyinstaller --onefile --windowed --name "Atualizar Agenda" atualizar_agenda.py
+
+      - name: Upload EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Atualizar-Agenda-Windows
+          path: dist/Atualizar Agenda.exe
