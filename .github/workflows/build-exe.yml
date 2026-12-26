@@ -18,8 +18,8 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install requests pyinstaller
+          python -m pip install --upgrade pip          
+          pip install requests pyinstaller pillow
 
       - name: Inject Token and Build EXE
         shell: pwsh
@@ -27,7 +27,7 @@ jobs:
           SECRET_TOKEN: ${{ secrets.AGENDA_GITHUB_TOKEN }}
         run: |
           (Get-Content atualizar_agenda.py) -replace 'os\.environ\.get\("AGENDA_GITHUB_TOKEN"\)', "`"$env:SECRET_TOKEN`"" | Set-Content atualizar_agenda.py
-          pyinstaller --onefile --windowed --name "Atualizar Agenda" atualizar_agenda.py
+          pyinstaller --onefile --windowed --icon="schedule.png" --name "Atualizar Agenda" atualizar_agenda.py
 
       - name: Upload EXE Artifact
         uses: actions/upload-artifact@v4

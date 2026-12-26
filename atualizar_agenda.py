@@ -4,7 +4,6 @@ from tkinter import messagebox
 import requests
 import os
 
-# --- CONFIGURATION ---
 GITHUB_TOKEN = os.environ.get("AGENDA_GITHUB_TOKEN")
 REPO_OWNER = "GuilhermeSoaresGarcia"
 REPO_NAME = "lemondogsduo"
@@ -100,4 +99,3 @@ save_btn.pack(fill=tk.X)
 # Load current agenda on startup
 root.after(100, load_agenda)
 root.mainloop()
-
