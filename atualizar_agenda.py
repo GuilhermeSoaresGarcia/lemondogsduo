@@ -1,8 +1,9 @@
 import base64
+import os
+import sys
 import tkinter as tk
 from tkinter import messagebox
 import requests
-import os
 
 GITHUB_TOKEN = os.environ.get("AGENDA_GITHUB_TOKEN")
 REPO_OWNER = "GuilhermeSoaresGarcia"
@@ -75,6 +76,11 @@ root = tk.Tk()
 root.title("Editor de Agenda - Lemon Dogs Duo")
 root.geometry("500x400")
 root.configure(padx=15, pady=15)
+
+base_path = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+icon_path = os.path.join(base_path, "schedule.png")
+if os.path.exists(icon_path):
+    root.iconphoto(False, tk.PhotoImage(file=icon_path))
 
 label = tk.Label(
     root, text="Edite as datas abaixo e clique em Salvar:", font=("Arial", 11)
