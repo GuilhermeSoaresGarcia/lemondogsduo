@@ -5,7 +5,7 @@ import requests
 import os
 import sys
 
-
+root = tk.Tk()
 base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
 icon_path = os.path.join(base_path, "schedule.png")
 if os.path.exists(icon_path):
@@ -79,7 +79,6 @@ def save_agenda():
 
 
 # --- UI SETUP ---
-root = tk.Tk()
 root.title("Editor de Agenda - Lemon Dogs Duo")
 root.geometry("500x400")
 root.configure(padx=15, pady=15)
